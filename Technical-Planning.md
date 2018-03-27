@@ -7,6 +7,8 @@ Plus an authorize method.
 
 ## ORM-ish abstraction layer (proposed)
 
+Currently ongoing work and discussion located [here](https://github.com/archivesspace-labs/ArchivesSnake/pull/6)
+
 A layer that abstracts fetching and interrogating API methods, handling three kinds of objects:
 
 - *Collections*: generator or relation object wrapping/providing a generator over API index requests that returns the individual objects
