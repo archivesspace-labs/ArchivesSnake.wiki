@@ -40,3 +40,7 @@ Both object and relation constructors should do _something_ useful in the absenc
     - Disadvantages: less predictable, more effort
 
 3. Some sort of "clientless mode," where if a client isn't passed, dereferencing or other operations that make client calls are omitted or fail.  
+
+#### Retry on failures that are clearly "haven't authed yet"
+
+Possibly wrap get/post/delete/etc in wrappers that attempt to authorize and then retry (once) if the "not authorized" error happens?  It would be very forgiving, and I can't think of MUCH reason someone would intentionally want to deliberately access authed things while unauthed.  Definitely should have a config var if included.
