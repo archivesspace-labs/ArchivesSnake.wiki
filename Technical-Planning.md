@@ -1,9 +1,28 @@
 # Technical Planning
+## Design Principles and Goals and Other High Level Stuff (EXTREMELY TENTATIVE, PLEASE EDIT/DISCUSS)
+
+### Goals
+Our goal in the long term is to provide the best possible experience for interacting with the ASpace API from Python; make reading stuff from ASpace easy, and writing stuff as easy as is feasible, and provide clean abstractions over the API without sacrificing capability to accomplish tasks.
+
+### Design Principles
+
+#### Loose coupling to the API
+
+The ASpace API is subject to change and is not versioned; there are essentially no hard guarantees that any aspect of the API will remain stable.  Thus, it's desirable to, where possible, rely on parts of the API that are _likely_ to be stable because it would be hard to change without breaking everything.  Code that relies on structural qualities of the API is thus encouraged, versus code that relies on specific endpoints and features of endpoints.
+
+#### Lazy Evaluation Where Possible
+
+ASpace installations often contain large numbers of objects; it's often valuable to defer evaluation to conserve memory.  Additionally, fetching objects on demand can be required in some cases, because altering an object can in some cases affect other objects, and this can invalidate downloaded JSON.
+
+#### Documentation and Testing
+
+Have it and do it.  Docs and tests are kindness done for both others and one's future self.  (Note: EXPAND THIS)
 
 ## Client API (implemented)
 
 Basically shorthand for requests - `client.get('repositories')` -> `requests.get('http://aspaceapi/repositories')`
-Plus an authorize method.
+
+Plus an authorize method and a method for dealing with paged endpoints.
 
 ## ORM-ish abstraction layer (proposed)
 
