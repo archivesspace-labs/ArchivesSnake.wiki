@@ -8,7 +8,9 @@ Our goal in the long term is to provide the best possible experience for interac
 
 #### Loose coupling to the API
 
-The ASpace API is subject to change and is not versioned; there are essentially no hard guarantees that any aspect of the API will remain stable.  Thus, it's desirable to, where possible, rely on parts of the API that are _likely_ to be stable because they would be hard to change without breaking internal assumptions ASpace itself relies on.  Code that relies on structural qualities of the API is thus encouraged, versus code that relies on specific endpoints and features of endpoints.  Code that can read atributes from ASpace or from ASpace code is a good second choice (e.g. processing JSONModel schema files or yml config files from ASpace, probing the API for route info if possible/plausible); custom code dependent directly to individual API methods and details should be considered carefully, but will certainly be necessary.
+The ASpace API is subject to change and is not versioned; there are essentially no hard guarantees that any aspect of the API will remain stable.  Thus, it's desirable to, where possible, rely on parts of the API that are _likely_ to be stable because they would be hard to change without breaking internal assumptions ASpace itself relies on.  Code that relies on structural qualities of the API is thus encouraged, versus code that relies on specific endpoints and features of endpoints.  
+
+Code that can read atributes from ASpace or from ASpace code is a good second choice (e.g. processing JSONModel schema files or yml config files from ASpace, probing the API for route info if possible/plausible); custom code dependent directly to individual API methods and details should be considered carefully, but will certainly be necessary.
 
 #### Lazy Evaluation Where Possible
 
