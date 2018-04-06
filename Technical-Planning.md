@@ -73,7 +73,7 @@ relation.find_by(id=3)
 relation.find_by(uri="/repositories/3") 
 ```
 
-### Potential Planned Enhancements
+### Potential Misc Planned Enhancements
 
 #### Make `client` arg to JSONModel classes optional 
 Both object and relation constructors should do _something_ useful in the absence of a client being passed - I think expecting end users to always pass a client is unfriendly enough that it's to be avoided.  I think, given that we're focusing on lazy eval, there are a couple of options.  In ALL cases, I think client should be universally passed in ASnake code - this is a convenience for the user, not something we should rely on internally.
@@ -89,3 +89,8 @@ Both object and relation constructors should do _something_ useful in the absenc
 #### Retry on failures that are clearly "haven't authed yet"
 
 Possibly wrap get/post/delete/etc in wrappers that attempt to authorize and then retry (once) if the "not authorized" error happens?  It would be very forgiving, and I can't think of MUCH reason someone would intentionally want to deliberately access authed things while unauthed.  Definitely should have a config var if included.
+
+#### Prolly ought to be a recursive version of reify
+We're gonna want this, should be easy-ish to implement as long as nothing has 1000 levels of nesting?
+
+Hmmm, circular refs might actually make this LESS GOOD AN IDEA, investigate.
