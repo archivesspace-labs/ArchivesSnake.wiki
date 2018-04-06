@@ -49,6 +49,30 @@ for repo in aspace.repositories:
 
 For right now, I (@pobocks) think having this be a strict "you make either a direct or index call" and not worrying about search/selection makes sense, but definitely needs a lot of thought and probably discussion by people.
 
+#### Proposed API For JSON Relation class.
+The JSONModelRelation class should:
+  1. allow iteration over the collection it represents
+  2. allow fetching of single instances from that collection by id
+
+I think this is best served by a relation class that stores the URL (and maybe param values?) for the collection in question, and has __iter__ defined as a get_paged call to said URL with said values, and has a method (maybe shorthanded via __call__ or __getitem__) to find by integer or string ID.  __getitem__ has the advantage of being able to accept slice notation, but the downside of being potentially confusing because it would mean __getitem__ referring to a concept of index unrelated to what gets iterated when you do for x in thing.
+
+Example of proposed API:
+```python
+relation = aspace.repositories
+# __call__ version
+relation(3)                 # repository with id=3
+relation("/repositories/3") # same
+
+# __getitem__ version
+relation[3]                 # repository with id=3
+relation("/repositories/3") # same
+relation[3:5]               # repositories 3-5? Honestly this seems a bit dangerous and hard to impl
+
+# Or we can just have methods or such
+relation.find_by(id=3)
+relation.find_by(uri="/repositories/3") 
+```
+
 ### Potential Planned Enhancements
 
 #### Make `client` arg to JSONModel classes optional 
