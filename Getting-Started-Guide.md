@@ -1,4 +1,4 @@
-## Setup
+## Setup and Repositories
 
 #### Importing and Initializing
 
@@ -18,6 +18,21 @@ repo = ASpace().repositories(2)
 print (repo.title)
 
 >> My Awesome ArchivesSpace Repository
+```
+
+#### Looping through multiple repositories
+
+```
+from asnake.aspace import ASpace
+
+for repo in ASpace().repositories:
+	print (repo.name)
+	print (repo.resource(1).title)
+	
+>> My Awesome ArchivesSpace Repository
+>> A Unique Group of Useful Records
+>> M.E. Grenander Department of Special Collections & Archives
+>> Murder Victims' Families for Reconciliation Records
 ```
 
 ## The Basics
@@ -243,9 +258,53 @@ for child in collection.tree.children:
 ...
 ```
 
+#### Looping down the Hierarchy
+
+```
+from asnake.aspace import ASpace
+
+repo = ASpace().repositories(2)
+collection = repo.resources(102)
+
+for series in collection.tree.children:
+	for folder in series.children:
+		print (folder.title)
+		
+>>> General Activism, 1975-2000, Undated
+>>> National Gay and Lesbian Task Force, 1985-1998, Undated
+>>> National March on Washington, 1993, 1987-1994, Undated
+>>> Seneca Women's Encampment for a Future of Peace and Justice (1983-1988), 1982-1991, Undated
+...
+...
+```
+
+#### Gotchas with Trees
+
+Just remember, when you use `.tree` on a `resource` or an `archival_object`, you're getting part of  a `TreeObject` with is different than a complete `archival_object`.  Use `.record` to call the full `archival_object`, but then you need to call `.tree.children` again which is inefficient. 
+
+```
+from asnake.aspace import ASpace
+
+repo = ASpace().repositories(2)
+collection = repo.resources(102)
+
+for child in collection.tree.children:
+	# child here is only a node of a tree object
+	# tree nodes have things like .level, .id, .record_uri, .title, and .has_children
+	if child.title == "General Activism":
+		print (child.record_uri)
+		
+		series = child.record
+		# Now series is the full archival_object
+		# archival_objects have additional things like .uri, .dates, .extents, .subjects
+		print (series.uri)
+		
+>>> /repositories/2/archival_objects/26792
+>>> /repositories/2/archival_objects/26792
+```
+
 
 
 ## Dates and Extents
 
 ## Updating Things
-
