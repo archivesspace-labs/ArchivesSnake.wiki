@@ -1,4 +1,18 @@
-## Setup and Repositories
+## Setup Credentials
+
+* Make a `.archivessnake.yml` file in your home directory
+  * For OS X and Linux this is usually `/usr/[my user name]/.archivessnake.yml`
+  * For Windows, its usually `C:\Users\\[my user name]\.archivessnake.yml`
+  * A basic `.archivessnake.yml` looks like this, with the URL/IP to your ASpace API as `baseurl` and the`username` and `password` for a User with API access.
+```
+baseurl: http://localhost:8089
+username: admin
+password: admin
+```
+
+* YML files optionally might also have more advanced configuration, such as logging.
+
+## Setup a Script and Repositories
 
 #### Importing and Initializing
 
