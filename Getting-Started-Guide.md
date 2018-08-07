@@ -8,6 +8,10 @@ from asnake.aspace import ASpace
 AS = ASpace()
 ```
 
+`ASpace()` is the abstraction layer, which will likely be the default way you will use ArchivesSnake. If you need to use additional endpoints which available or useful in the abstraction layer, you can make individual API calls with `ASpace().client()`, such as `ASpace().client('/repositories/2/my_endpoint')`. 
+
+Right now, the abstraction layer is incomplete and read-only, but soon we hope it will cover most basic uses. It might take awhile for some endpoints to be included, and some might not ever be. Typically, we expect that you make the most use of the abstraction layer, and call `ASpace().client()` within that as needed.
+
 #### Getting the Default Repository
 
 ```
@@ -303,8 +307,90 @@ for child in collection.tree.children:
 >>> /repositories/2/archival_objects/26792
 ```
 
-
-
 ## Dates and Extents
 
+Remember, dates and extents are typically lists, so you want to make sure to loop though them or call them by index like `resource.extents[0]`.
+
+#### Dates
+
+```
+from asnake.aspace import ASpace
+
+repo = ASpace().repositories(2)
+collection = repo.resources(102)
+
+print (collection.dates[0].date_type)
+print (collection.dates[0].begin)
+print (collection.dates[0].end)
+print (collection.dates[0].expression)
+print (collection.dates[0])
+
+>>> inclusive
+>>> 1927
+>>> 2000
+>>> 1927-2000
+>>> {
+>>>   "lock_version": 0,
+>>>   "expression": "1927-2000",
+>>>   "begin": "1927",
+>>>   "end": "2000",
+>>>   "created_by": "greg",
+>>>   "last_modified_by": "greg",
+>>>   "create_time": "2017-08-08T21:11:46Z",
+>>>   "system_mtime": "2017-08-08T21:11:46Z",
+>>>   "user_mtime": "2017-08-08T21:11:46Z",
+>>>   "date_type": "inclusive",
+>>>   "label": "creation",
+>>>   "jsonmodel_type": "date"
+>>> }
+```
+
+#### Looping through Dates
+
+```
+from asnake.aspace import ASpace
+
+repo = ASpace().repositories(2)
+collection = repo.resources(102)
+
+for date in collection.dates:
+	print (date.date_type + ": " + date.expression)
+	
+>>> inclusive: 1927-2000
+>>> bulk: 1982-1995
+```
+
+#### Extents work the same way
+
+```
+from asnake.aspace import ASpace
+
+repo = ASpace().repositories(2)
+collection = repo.resources(102)
+
+print (collection.extents[0].number)
+
+for extent in collection.extents:
+	print (extent)
+
+>>> 44.4
+>>> {
+>>>   "lock_version": 0,
+>>>   "number": "44.4",
+>>>   "created_by": "greg",
+>>>   "last_modified_by": "greg",
+>>>   "create_time": "2017-08-08T21:11:46Z",
+>>>   "system_mtime": "2017-08-08T21:11:46Z",
+>>>   "user_mtime": "2017-08-08T21:11:46Z",
+>>>   "portion": "whole",
+>>>   "extent_type": "cubic ft.",
+>>>   "jsonmodel_type": "extent"
+>>> }
+
+```
+
+
+
 ## Updating Things
+
+## Using `ASpace().client()` for Additional Endpoints
