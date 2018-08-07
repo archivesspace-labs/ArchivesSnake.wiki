@@ -26,7 +26,7 @@ AS = ASpace()
 
 Right now, the abstraction layer is incomplete and read-only, but soon we hope it will cover most basic uses. It might take awhile for some endpoints to be included, and some might not ever be. Typically, we expect that you make the most use of the abstraction layer, and call `ASpace().client()` within that as needed.
 
-#### Getting the Default Repository
+#### Getting a Repository
 
 ```
 from asnake.aspace import ASpace
