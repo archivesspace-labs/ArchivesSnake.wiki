@@ -27,7 +27,7 @@ aspace = ASpace()
 # you can do things with ArchivesSpace now!
 ```
 
-You'll need to do this at the top of any script or the beginning of any console session where you want to use ArchivesSnake.
+You'll need to do this at the top of any script or the beginning of any console session where you want to use ArchivesSnake.  All the further examples on this page assume that you've already done this.
 
 An `ASpace` object represents the ASpace API in a convenient, read-only fashion. It will likely be the default way you will use ArchivesSnake to get records. If you need to POST or DELETE records or use API routes which aren't available or supported by the abstraction layer, you can make any API call with `ASpace().client`, such as `ASpace().client.get('/repositories/2/my_endpoint')`. 
 
