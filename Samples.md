@@ -1,6 +1,6 @@
 ## Generate an XLSX Report of Accessions for the Last Fiscal Year
 
-```
+```python
 from asnake.aspace import ASpace
 from openpyxl import Workbook
 
