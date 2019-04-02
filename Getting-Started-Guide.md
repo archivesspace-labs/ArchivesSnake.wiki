@@ -40,7 +40,7 @@ For more detail, consult the [README](https://github.com/archivesspace-labs/Arch
 ```python
 # change '2' to any repository ID
 repo = aspace.repositories(2)
-print (repo.title)
+print (repo.name)
 
 >> My Awesome ArchivesSpace Repository
 ```
