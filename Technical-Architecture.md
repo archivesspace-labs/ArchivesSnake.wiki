@@ -1,4 +1,4 @@
-# Technical Planning
+# Technical Architecture
 ## Design Principles and Goals and Other High Level Stuff (EXTREMELY TENTATIVE, PLEASE EDIT/DISCUSS)
 
 ### Goals
