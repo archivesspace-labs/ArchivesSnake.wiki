@@ -96,7 +96,7 @@ print (transfer.accession_date)
 >> 2018-06-20
 ```
 
-## I have something, what do I do with it?
+## I have a JSON object, what do I do with it?
 
 #### List available methods on an object
 
@@ -111,7 +111,7 @@ print(dir(collection))
 
 **Note**: This is not a comprehensive list - this should show all the properties of the object that are directly in the object's JSON, but won't show descendant API routes. 
 
-#### Just Print() it to Pretty Print the JSON
+#### Pretty Print the JSON
 
 ```python
 repo = aspace.repositories(2)
@@ -168,7 +168,7 @@ print (myJSON['uri'])
 >> /repositories/2/resources/1
 ```
 
-## Getting All The Things
+## Getting Data from ArchivesSpace
 
 #### Listing resources
 
@@ -280,7 +280,7 @@ for series in collection.tree.children:
 >> # ...
 ```
 
-#### Gotchas with Trees
+#### Trees Troubleshooting
 
 Just remember, when you use `.tree` on a `resource` or an `archival_object`, you're getting part of  a `TreeObject` which is different than a complete `archival_object`.  Use `.record` when you need the full `archival_object` 
 
@@ -390,8 +390,13 @@ for extent in collection.extents:
 >> # ...
 ```
 
-
-
-## Updating Things
+## Posting Changes
+The ArchivesSpace interface is currently read-only. If you need to update a record, you will need to drop down to the low-level API, ASpaceClient. For more information see [Using ASpace().client() for Additional Endpoints](https://github.com/archivesspace-labs/ArchivesSnake/wiki/Getting-Started-Guide#using-aspaceclient-for-additional-endpoints).
 
 ## Using `ASpace().client()` for Additional Endpoints
+
+In order to update a record or perform another type of action currently not supported by the abstraction layer, you can make an API call using `ASpace().client`. 
+
+You can access the ASpace client like so:
+
+`aspace.client.get('/repositories/2/resources/1')`
