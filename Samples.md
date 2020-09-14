@@ -6,6 +6,11 @@ from openpyxl import Workbook
 
 repo = ASpace().repositories(2)
 
+# authenticates the session
+auth = requests.post('{baseURL}/users/{user}/login?password={password}&expiring=false'.format(**dictionary)).json()
+session = auth["session"]
+headers = {'X-ArchivesSpace-Session':session}
+
 # The Parameters of the Fiscal Year
 dateStart = "2017-06-30"
 dateEnd = "2018-07-01"
