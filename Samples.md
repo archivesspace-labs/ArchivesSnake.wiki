@@ -94,7 +94,7 @@ wb.save("accessionsFY2017.xlsx")
 ```
 ## Change a File Title
 
-```
+```python
 #!/usr/bin/env python
 
 # imports python modules
@@ -115,8 +115,6 @@ aspace = ASpace(
 repo = aspace.repositories(2)
 
 # function to change title
-
-
 def change_file_title():
     # 1167735 refers to the archival objects' URI
     file = repo.archival_objects(1167737)
@@ -128,15 +126,12 @@ def change_file_title():
     changetitle = aspace.client.post(file.uri, json=file_level_json)
     logger.info("Changed file title from " + file_level_json["title"] + " to new title")
 
-
 # runs the function defined above
 change_file_title()
-
 ```
-
 ## Delete Resource Records from a CSV file
 
-```
+```python
 #!/usr/bin/env python
 
 # imports python modules
@@ -155,13 +150,11 @@ aspace = ASpace(
     username='admin',
     password='admin'
 )
-print(logging)
+
 repo = aspace.repositories(2)
 # logging takes several arguments, provides defaults, etc
 
 # expects a csv file with a row title "resource_id"
-
-
 def delete_resources(data):
     # opens and reads csv file
     with open(data, newline='') as data:
@@ -176,7 +169,6 @@ def delete_resources(data):
             except:
                 pass
 
-
 # csv title
 data = "resources.csv"
 
@@ -184,7 +176,7 @@ delete_resources(data)
 ```
 ## Write a List of Folder Titles from a Resource Record to a CSV file
 
-```
+```python
 #!/usr/bin/env python
 
 # imports python modules
@@ -205,8 +197,6 @@ repo = aspace.repositories(2)
 collection = repo.resources(102)
 
 # creates csv file called "folder_titles with a header called folder_title"
-
-
 def folder_titles_csv(csvName):
     fieldnames = ['folder_title']
     with open(csvName, 'w', newline='') as outputFile:
@@ -215,18 +205,14 @@ def folder_titles_csv(csvName):
         get_folder_titles(writer)
 
 # gets folder titles from collection and writes them to csv
-
-
 def get_folder_titles(writer):
     for series in collection.tree.children:
         for folder in series.children:
             print(format(folder.title.split('/')[-1]))
             writer.writerow({"folder_title": folder.title})
 
-
 csvName = "folder_titles.csv"
 
 # runs script
 folder_titles_csv(csvName)
-
 ```
