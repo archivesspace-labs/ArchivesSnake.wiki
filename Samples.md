@@ -216,3 +216,50 @@ csvName = "folder_titles.csv"
 # runs script
 folder_titles_csv(csvName)
 ```
+## Get All Notes on an Archival Object
+
+```python
+#!/usr/bin/env python
+
+#Imports python modules
+import os
+import json
+from asnake.aspace import ASpace
+import asnake.logging as logging
+
+#Sets up logging
+logging.setup_logging(filename='get_notes_logfile.log')
+#Sets up logger
+logger = logging.get_logger("script_log")
+
+#Authenticates ASpace session; baseURL refers to ASpace IP address
+aspace = Aspace(
+                baseurl='http://localhost:4567'.
+                username='admin',
+                password='admin',
+)
+
+#Gets repository
+repo = apsace.repositories(2)
+
+#Gets archival object
+#Put archival object Ref ID in ()
+ao = repo.archival_objects(a244724ae9fc152a3abaad21989abc36)
+
+#Prints title of archival object
+#File is the object's level
+print(file.title)
+
+#Gets note type for each note on archival object and appends to list
+def get_ao_notes(ao)
+    if ao.get("notes"):
+        note_list = []
+        for n in ao.get("notes"):
+            if n.get("type") in ["bioghist", "scopecontent", "relatedmaterial", "separatedmaterial", "phystech", "processinfo", "otherfindaid", "originalsloc", "fileplan", "arrangement"]:
+                if n.get("jsonmodel_type") not in ["note_definedlist"]:
+                    note_list.append(n.get("subnotes")[0].get("content").replace('\n', ' ').strip())
+        return " | ".join(note_list)
+    else:
+        return ""
+```
+
